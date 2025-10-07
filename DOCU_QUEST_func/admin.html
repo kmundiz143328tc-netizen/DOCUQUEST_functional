@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barangay Kapatagan – Admin Dashboard</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="img/Screenshot 2025-09-19 082631.png" type="image/png">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="admin.css" />
+</head>
+
+<body>
+  <!-- Header -->
+  <div class="text-top">
+    <img src="assests/admin.PNG" alt="Logo" />
+    <h1>Barangay Kapatagan – Admin Dashboard</h1>
+  </div>
+
+  <div class="admin-items">
+    <!-- Sidebar -->
+    <div class="sideMenu">
+      <div class="side-text"><button onclick="showSection('dashboard')"><i class="fa-solid fa-desktop"></i>
+          Dashboard</button></div>
+      <div class="side-text"><button onclick="showSection('resident')"><i class="fa-solid fa-users"></i> Resident
+          Records</button></div>
+      <div class="side-text"><button onclick="showSection('request')"><i class="fa-solid fa-envelope"></i>
+          Requests</button></div>
+      <div class="side-text"><button onclick="showSection('events')"><i class="fa-solid fa-calendar-days"></i>
+          Events</button></div>
+      <div class="side-text"><button onclick="window.location.href='landingPage.html'"><i
+            class="fa-solid fa-right-from-bracket"></i> Log out</button></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard">
+      <!-- Dashboard Section -->
+      <div id="dashboard" class="section active">
+        <div class="card resident-rec">
+          <h2>Resident Records Summary</h2>
+          <div class="resident-box">
+            <div class="resident-items">
+              <div class="circle" id="dashboardPopulationCount">0</div>
+              <h3>Population</h3>
+            </div>
+            <div class="resident-items">
+              <div class="circle" id="dashboardMaleCount">0</div>
+              <h3>Male</h3>
+            </div>
+            <div class="resident-items">
+              <div class="circle" id="dashboardFemaleCount">0</div>
+              <h3>Female</h3>
+            </div>
+            <div class="resident-items">
+              <div class="circle" id="dashboardVoterCount">0</div>
+              <h3>Registered Voters</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="card request-message">
+          <h2>Latest Requests</h2>
+          <div class="scrollable" id="latestRequests">
+            <p>Loading recent requests...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Events Section in Admin Dashboard -->
+      <section id="adminEventsSection" style="margin-top: 30px;">
+        <h2 style="color:#2E7D32;">📅 Barangay Events</h2>
+        <div id="adminEventsList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </section>
+
+
+
+
+      <!-- Resident Records Section -->
+      <div id="resident" class="section">
+        <div class="card resident-rec">
+          <h2>Resident Records Summary</h2>
+          <div class="resident-box">
+            <div class="resident-items">
+              <div class="circle" id="populationCount">0</div>
+              <h3>Population</h3>
+            </div>
+            <div class="resident-items">
+              <div class="circle" id="maleCount">0</div>
+              <h3>Male</h3>
+            </div>
+            <div class="resident-items">
+              <div class="circle" id="femaleCount">0</div>
+              <h3>Female</h3>
+            </div>
+            <div class="resident-items">
+              <div class="circle" id="voterCount">0</div>
+              <h3>Registered Voters</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Residents Table</h2>
+          <button class="add-btn" onclick="showAddResidentForm()"><i class="fas fa-plus"></i> Add Resident</button>
+
+          <div id="addResidentForm" style="display:none; margin-bottom:15px;">
+            <input type="text" id="firstName" placeholder="First Name" />
+            <input type="text" id="lastName" placeholder="Last Name" />
+            <input type="number" id="age" placeholder="Age" />
+            <select id="gender">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+            <input type="text" id="address" placeholder="Address" />
+            <label><input type="checkbox" id="isVoter" /> Registered Voter</label>
+            <button class="add-btn" onclick="addResident()">Save</button>
+          </div>
+
+          <table class="residents-table main-table">
+            <thead>
+              <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Address</th>
+                <th>Registered Voter</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Dynamic rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Requests Section -->
+      <div id="request" class="section">
+        <div class="card request-message">
+          <h2>All Requests</h2>
+          <div class="scrollable" id="requestList">
+            <!-- Example Request Card -->
+            <div class="request-card">
+              <div><span class="label">Full Name:</span> Juan Dela Cruz</div>
+              <div><span class="label">Email:</span> juan@example.com</div>
+              <div><span class="label">Contact:</span> 09171234567</div>
+              <div><span class="label">Address:</span> Purok 3, Kapatagan</div>
+              <div><span class="label">Purpose:</span> Barangay Clearance</div>
+              <div><span class="label">Date Submitted:</span> 2025-10-07</div>
+              <div class="action-row">
+                <button class="delete-resident-btn">Approve</button>
+                <button class="delete-resident-btn">Reject</button>
+              </div>
+            </div>
+            <!-- More cards will be dynamically added here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Events Section -->
+      <section id="events" class="section">
+        <div class="card events">
+          <h2>Barangay Events</h2>
+          <button class="add-btn" onclick="toggleAddEventForm()">+ Add Event</button>
+
+          <!-- Add Event Form -->
+          <div id="addEventForm" style="display:none; margin-top:10px;">
+            <input type="text" id="eventTitle" placeholder="Event Title" />
+            <textarea id="eventDescription" placeholder="Event Description"></textarea>
+            <input type="date" id="eventDate" />
+            <input type="text" id="eventLocation" placeholder="Event Location" />
+            <input type="file" id="eventImage" accept="image/*" />
+            <button class="add-btn" onclick="addEvent()">Save Event</button>
+          </div>
+
+          <div id="eventsList">
+            <p>Loading events...</p>
+          </div>
+        </div>
+      </section>
+
+
+      <script>
+        function showSection(id) {
+          document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+          document.getElementById(id).classList.add('active');
+        }
+
+        function showAddResidentForm() {
+          const form = document.getElementById('addResidentForm');
+          form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+      </script>
+
+      <!-- EmailJS -->
+      <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+      <!-- Firebase & Custom JS -->
+      <script type="module" src="admin.js"></script>
+</body>
+
+</html>

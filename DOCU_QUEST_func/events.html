@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barangay Kapatagan – Events</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous" />
+  <link rel="stylesheet" href="events.css" />
+  <link rel="stylesheet" href="navbar.css" />
+  <link rel="stylesheet" href="landingPage.css" />
+  <link rel="icon" href="img/Big Logo 1.png" type="image/x-icon" />
+</head>
+
+<body>
+  <!-- Navbar (keep your existing navbar) -->
+  <header class="navbar prominent-header">
+    <div class="nav-logo">
+      <img class="nav-img" src="img/DocuQuestBarangay Logo .png" alt="" />
+    </div>
+    <button class="hamburger-menu">
+      <i class="fa fa-bars"></i>
+    </button>
+    <nav class="navbar-item">
+      <ul class="navbar-btn">
+        <li><a class="nav-btn" href="landingPage.html">Home</a></li>
+        <li><a class="nav-btn" href="about us.html">About Us</a></li>
+        <li><a class="nav-btn" href="officials-brgy-kapatagan.html">Brgy. Officials</a></li>
+        <li><a class="nav-btn" href="events.html">Events</a></li>
+        <li><a class="nav-btn" href="login.html">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Events Hero -->
+  <div class="event-hero" style="background: #84994F; color: #FCB53B; padding: 40px 0; text-align: center;">
+    <h1>Upcoming Events</h1>
+  </div>
+
+  <!-- Events Section -->
+  <div class="event-container">
+    <div class="event-list event-section-box" id="eventsContainer">
+      <!-- Firebase events will be dynamically inserted here -->
+      <p>Loading events...</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-items">
+      <div class="footer-icons">
+        <a href=""><i class="fa-brands fa-facebook" style="color:#B45253"></i></a>
+        <a href=""><i class="fa-brands fa-instagram" style="color:#B45253"></i></a>
+        <h2>No. 091234578911</h2>
+      </div>
+      <div class="footer-allRights">
+        <h2 style="color:#FCB53B">© Start, 2025. All rights reserved.</h2>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="events.js"></script>
+</body>
+
+</html>
